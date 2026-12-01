@@ -1,12 +1,10 @@
-Git Branching and Merging Assignment
+ Git Branching and Merging Assignment
 
 1. Introduction
 
-Git branching and merging are important features of version control. Branching allows developers to work on different features independently without directly changing the main development branch.
+Git branching and merging help developers work on different features independently. A branch allows us to make changes without directly affecting another branch.
 
-Merging combines the changes from one branch into another branch.
-
-These features help developers manage project changes, work together, and maintain organized code.
+Merging combines changes from one branch into another branch.
 
 2. Creating and Switching Branches
 
@@ -15,7 +13,7 @@ A Git branch is a separate line of development.
 For this assignment, I used two branches:
 
 - branching-merging-week1-31 – Assignment branch.
-- feature-branching-demo – Feature development branch.
+- feature-branching-demo – Feature branch.
 
 Commands used:
 
@@ -25,62 +23,80 @@ git switch -c feature-branching-demo
 git switch branching-merging-week1-31
 
 
-The git switch -c command creates a new branch and switches to it.
-
-The git switch command allows us to move between existing branches.
+The `git switch -c` command creates a new branch and switches to it. The `git switch` command switches to an existing branch.
 
 3. Making Changes in a Separate Branch
 
-I created a file named branch-demo.txt.
+First, I created `branch-demo.txt` in the assignment branch and committed it.
 
-I switched to the feature-branching-demo branch and modified the file.
+Then I switched to the feature branch and changed the file.
 
 Commands used:
 
 bash
+echo "Welcome to the Git branching assignment." > branch-demo.txt
+git add branch-demo.txt
+git commit -m "Add initial branching demo file"
+
+git switch -c feature-branching-demo
+
 echo "This change is from the feature branch." > branch-demo.txt
 git add branch-demo.txt
 git commit -m "Update file in feature branch"
 
 
-This saved the changes in the feature branch without directly changing the assignment branch.
+The feature branch change was saved in a separate commit.
 
-4. Understanding Git Merge
+4. Merging Branches
 
-Git merging combines the changes from one branch into another.
-
-I switched back to branching-merging-week1-31 and made another change to the same file.
+After making a change in the feature branch, I switched back to the assignment branch and modified the same line.
 
 Commands used:
 
 bash
 git switch branching-merging-week1-31
+echo "This change is from the assignment branch." > branch-demo.txt
 git add branch-demo.txt
 git commit -m "Update file in assignment branch"
+
 git merge feature-branching-demo
 
 
-5. What is a Merge Conflict?
+Git reported a merge conflict because both branches modified the same line.
+ 5. What Is a Merge Conflict?
 
 A merge conflict occurs when Git cannot automatically combine changes from different branches.
 
-For example, when two branches modify the same line in a file, Git may not know which change should be kept.
+In this assignment, the conflicting content was:
 
-Git marks the conflicting sections using:
+text
+<<<<<<< HEAD
+This change is from the assignment branch.
+=======
+This change is from the feature branch.
+>>>>>>> feature-branching-demo
 
-- `<<<<<<<` – Beginning of the current branch's changes.
-- `=======` – Separates the conflicting changes.
-- `>>>>>>>` – End of the incoming branch's changes.
+
+- `<<<<<<< HEAD` marks the current branch's changes.
+- `=======` separates the two versions.
+- `>>>>>>> feature-branching-demo` marks the incoming branch's changes.
 
 6. How I Resolved the Merge Conflict
 
-During this assignment, both branches modified the same line in branch-demo.txt.
+I opened `branch-demo.txt` in VS Code and checked both versions.
 
-Git reported a merge conflict.
+I combined the required content and removed all conflict markers.
 
-I opened the file in VS Code, checked both versions, and manually combined the required content.
+Final file content:
 
-After removing the conflict markers and saving the file, I executed:
+text
+Welcome to the Git branching assignment.
+This change is from the assignment branch.
+This change is from the feature branch.
+The merge conflict has been resolved successfully.
+
+
+Then I staged the resolved file and committed the merge:
 
 bash
 git add branch-demo.txt
@@ -91,15 +107,16 @@ The merge was completed successfully.
 
 7. Git Commands Used
 
-| Command                   |       Purpose |
-| git branch                | Displays available branches |
-| git switch -c branch-name | Creates and switches to a new branch |
-| git switch branch-name    | Switches to an existing branch |
-| git status                | Checks repository status |
-| git add filename          | Stages file changes |
-| git commit -m "message"   | Saves changes as a commit |
-| git merge branch-name     | Merges another branch into the current branch |
-git log --oneline --graph --all | Displays commit history as a graph |
+| Command | Purpose |
+|---|---|
+| `git branch` | Displays available branches |
+| `git switch -c branch-name` | Creates and switches to a new branch |
+| `git switch branch-name` | Switches to an existing branch |
+| `git status` | Checks repository status |
+| `git add filename` | Stages file changes |
+| `git commit -m "message"` | Saves changes as a commit |
+| `git merge branch-name` | Merges another branch into the current branch |
+| `git log --oneline --graph --all` | Displays commit history as a graph |
 
 8. Git Commit History
 
@@ -109,14 +126,27 @@ bash
 git log --oneline --graph --all
 
 
-Actual output:
+Actual output from my terminal:
 
-*   a1b2c3d (HEAD -> branching-merging-week1-31) Resolve merge conflict between branches
+text
+*   4f3001e (HEAD -> branching-merging-week1-31) Resolve merge conflict between branches
 |\
-| * d4e5f6a (feature-branching-demo) Update file in feature branch
-* | g7h8i9j Update file in assignment branch
+| * 2a90121 (feature-branching-demo) Update file in feature branch
+* | d77ec3c Update file in assignment branch
 |/
-* k1l2m3n Add Git branching demonstration file
-* p4q5r6s Complete the assignment
-* b0d4d2e Initial commit
+* 045b7e9 Add initial branching demo file
+* 9404a62 (origin/branching-merging-week1-31) Complete the assignment
+| * 2a9d9a8 (origin/git-repository-basics-week1-31, git-repository-basics-week1-31) Improve Git repository and file state explanations
+| * b9cacdb Complete the assignment
+|/
+| * f5cf5cb (origin/tracking-changes-with-git-week1-31, tracking-changes-with-git-week1-31) Document Git workflow and commit history
+| * 4ea1a5f Update personal introduction
+| * 5b26102 Add Git learning notes
+| * 52c6185 Add personal introduction file
+| * 186d3ab Complete the assignment
+|/
+| * 4fa15fd (origin/git-installation-setup-week1-31, git-installation-setup-week1-31) Fix Git setup assignment
+| * 5baa9ee Complete the assignment
+|/
+```
 
