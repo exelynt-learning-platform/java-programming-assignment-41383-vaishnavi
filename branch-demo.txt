@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 This change is from the assignment branch.
+=======
+This change is from the feature branch.
+>>>>>>> feature-branching-demo
