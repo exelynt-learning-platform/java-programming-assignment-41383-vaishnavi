@@ -1,1 +1,2 @@
 My name is Vaishnavi Gayakwad.
+I am practicing Git commands.
