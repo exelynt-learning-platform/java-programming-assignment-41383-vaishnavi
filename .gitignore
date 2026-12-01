@@ -1,0 +1,25 @@
+
+# Java compiled files
+*.class
+
+# Build output folders
+target/
+build/
+out/
+
+# IDE folders
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment files and secrets
+.env
+*.pem
+*.key
